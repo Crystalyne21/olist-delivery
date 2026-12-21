@@ -15,4 +15,6 @@ if template.count(placeholder) != 1:
 
 embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 html = template.replace(placeholder, embedded.replace("<", r"\u003c"))
-(dashboard / "index.html").write_text(html, encoding="utf-8")
+output = dashboard.parent / "docs" / "dashboard"
+output.mkdir(parents=True, exist_ok=True)
+(output / "index.html").write_text(html, encoding="utf-8", newline="\r\n")
