@@ -1,5 +1,15 @@
+# Local data and temporary exports
+data/
+olist-build-*/
 olist.sqlite
 olist.sqlite-*
-data/
+
+# Python and local environment
 __pycache__/
-olist-build-*/
+*.py[cod]
+.venv/
+.env
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
