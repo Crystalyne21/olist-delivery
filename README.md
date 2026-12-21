@@ -2,11 +2,11 @@
 
 **Я бы начал с домашнего текстиля из Сан-Паулу в Рио-де-Жанейро.** В этом направлении опоздали 188 из 1 163 заказов (16,17%). Самое большое различие между опоздавшими и своевременными заказами видно на этапе от передачи перевозчику до вручения.
 
-**[Открыть дашборд](https://crystalyne21.github.io/olist-delivery/dashboard/)** · [Этапы доставки и калькулятор](https://crystalyne21.github.io/olist-delivery/dashboard/#route) · [Презентация](olist-delivery.pptx) · [SQL](sql/) · [Результаты](results/)
+**[Открыть дашборд](https://crystalyne21.github.io/olist-delivery/dashboard/)** · [Этапы доставки и калькулятор](https://crystalyne21.github.io/olist-delivery/dashboard/#route) · [Презентация](docs/olist-delivery.pptx) · [SQL](sql/) · [Результаты](results/)
 
 PostgreSQL · Python · JavaScript · 96 470 доставленных заказов · Бразилия, сентябрь 2016 — август 2018
 
-[![Доля опозданий, оценки покупателей и динамика по месяцам](dashboard/preview.png)](https://crystalyne21.github.io/olist-delivery/dashboard/)
+[![Доля опозданий, оценки покупателей и динамика по месяцам](docs/preview.png)](https://crystalyne21.github.io/olist-delivery/dashboard/)
 
 ## Почему я выбрал это направление
 
@@ -87,7 +87,7 @@ PostgreSQL · Python · JavaScript · 96 470 доставленных заказ
 
 ## Как устроен проект
 
-Python подготавливает семь CSV и запускает загрузку через `psql`. PostgreSQL собирает витрину, рассчитывает показатели и выполняет [17 проверок](results/quality_checks.csv). После успешной проверки Python сохраняет агрегаты в CSV и JSON и отдельной командой встраивает их в автономный HTML.
+Python подготавливает семь CSV и запускает загрузку через `psql`. PostgreSQL собирает витрину, рассчитывает показатели и выполняет [17 проверок](results/quality_checks.csv). После успешной проверки Python сохраняет агрегаты в CSV и JSON и с флагом `--dashboard` собирает автономный HTML.
 
 ```mermaid
 erDiagram
@@ -132,16 +132,15 @@ erDiagram
 
 ```powershell
 createdb -h localhost -U postgres olist_delivery
-python .\scripts\build.py --data-dir 'C:\path\to\olist-csv' --host localhost --user postgres --dbname olist_delivery
+python .\scripts\build.py --data-dir 'C:\path\to\olist-csv' --host localhost --user postgres --dbname olist_delivery --dashboard
 psql -h localhost -U postgres -d olist_delivery -v ON_ERROR_STOP=1 -f .\sql\05_explore.sql
-python .\dashboard\build_dashboard.py
 ```
 
 Если `psql` находится вне `PATH`, для сборки можно передать полный путь к нему через `--psql`. При нестандартном порте добавить `--port` к команде сборки и `-p` к командам PostgreSQL.
 
 Я использовал Python для подготовки CSV, запуска `psql` и сборки дашборда. Расчёты находятся в SQL. Сборка загружает CSV через `\copy` и пересоздаёт таблицы и представления проекта в схеме `olist_delivery`. При ошибке загрузки или проверки PostgreSQL откатывает транзакцию. [Документация PostgreSQL по psql](https://www.postgresql.org/docs/current/app-psql.html)
 
-Готовый HTML-дашборд можно открыть локально из [dashboard/index.html](dashboard/index.html). CSV с результатами лежат в [results](results/).
+Готовый дашборд можно открыть локально из [docs/dashboard/index.html](docs/dashboard/index.html). Для обновления только HTML из сохранённых данных выполните `python dashboard/build_dashboard.py`. GitHub Pages публикует содержимое [docs](docs/). [Описание выгрузок CSV](results/README.md) объясняет, где найти каждый показатель.
 
 | Файл | Что делает |
 | --- | --- |
