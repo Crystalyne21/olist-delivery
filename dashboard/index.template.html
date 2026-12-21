@@ -148,17 +148,53 @@
     .panel { break-inside: avoid; }
     .overview .control, .switches, .more { display: none; }
   }
+  .tabs { display:flex; gap:22px; border-bottom:1px solid var(--line); margin-bottom:18px; }
+  .tabs a { padding:10px 0; font-size:14px; font-weight:650; text-decoration:none; color:var(--muted); }
+  .tabs a[aria-current] { color:var(--teal); box-shadow:inset 0 -3px var(--teal); }
+  .topline .source { margin-left:auto; font-size:13px; }
+  .route-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:16px; }
+  .route-grid .panel { padding:22px; }
+  .route-grid p { margin-top:10px; }
+  .route-grid .note { font-size:13px; }
+  .route-lead { max-width:860px; margin:-6px 0 20px; color:var(--muted); }
+  .route-grid .scenario { background:#173f39; color:#fffefa; border-color:#173f39; }
+  .scenario .note { color:#d5e5de; }
+  .scenario label { display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin:22px 0 4px; }
+  #target-rate { font-size:26px; font-weight:650; }
+  #target { width:100%; margin:0; accent-color:#93d6bf; cursor:pointer; }
+  .range-ends { display:flex; justify-content:space-between; font-size:12px; }
+  .estimate { margin-top:22px; padding-top:14px; border-top:1px solid #47736a; }
+  #avoided { display:block; font-size:60px; font-weight:700; letter-spacing:-.05em; line-height:1.1; color:#acf0d4; }
+  .stage { margin:18px 0; }
+  .stage strong { font-size:14px; }
+  .stage-line { display:grid; grid-template-columns:98px 1fr 54px; gap:10px; align-items:center; font-size:13px; margin-top:5px; }
+  .stage-line b { text-align:right; font-variant-numeric:tabular-nums; }
+  .stage-line i { height:10px; background:var(--teal-fill); border-radius:0 3px 3px 0; }
+  .stage-line:last-child i { background:var(--orange-fill); }
+  .review-compare { padding:10px 12px; background:#edf3ee; border-radius:7px; color:#234f47; font-size:13px; margin-top:12px; }
+  .route-end { padding:16px 0 8px; line-height:1.55; max-width:940px; }
+  [hidden] { display:none !important; }
+  @media(max-width:850px) { .route-grid { grid-template-columns:1fr; } }
+  @media(max-width:625px) {
+    .tabs { gap:16px; }
+    .tabs a { font-size:13px; }
+    .route-grid .panel { padding:14px; }
+    .stage-line { grid-template-columns:86px 1fr 45px; gap:6px; }
+    .topline .source { margin-left:0; }
+  }
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="topline"><strong>Olist</strong><span>Бразилия</span><span class="period" id="period"></span></div>
+  <div class="topline"><strong>Olist</strong><span>Бразилия</span><span class="period" id="period"></span><a class="source" href="https://github.com/Crystalyne21/olist-delivery">SQL и методика ↗</a></div>
+  <nav class="tabs" aria-label="Разделы"><a href="#overview">Обзор</a><a href="#route">SP → RJ · этапы и сценарий</a></nav>
   <header class="overview">
-    <h1>Доставка и оценки покупателей</h1>
-    <label class="control">Штат покупателя
+    <h1 id="page-title">Доставка и оценки покупателей</h1>
+    <label class="control" id="state-control">Штат покупателя
       <select id="state"><option value="all">Все штаты</option></select>
     </label>
   </header>
+  <div id="overview-panel">
   <dl class="metrics" aria-label="Основные показатели" aria-live="polite">
     <div>
       <dt>Доставленные заказы</dt>
@@ -189,7 +225,8 @@
         <span>разница в доле оценок 1–2 между опоздавшими и доставленными в срок</span>
       </div>
       <ul class="bars" id="bars" aria-live="polite"></ul>
-      <p class="note">Опрос мог прийти после обещанной даты, ещё до вручения. В режиме «После вручения» учитываются оценки, отправленные с момента фактической доставки.</p>
+      <p class="review-compare" id="review-compare"></p>
+      <p class="note">Часть покупателей ответила до вручения. Переключатель меняет только этот график. Состав групп различается.</p>
     </section>
     <section class="panel trend" aria-labelledby="trend-title">
       <h2 id="trend-title">Динамика по месяцам заказа</h2>
@@ -235,6 +272,34 @@
       </table>
     </div>
     <button id="more" type="button" class="more" hidden></button>
+  </section>
+  </div>
+  <section id="case-panel" aria-label="Разбор направления SP → RJ" hidden>
+    <p class="route-lead">Текстиль для спальни, стола и ванной · продавец в Сан-Паулу, покупатель в Рио-де-Жанейро. Штат продавца служит приближением к месту отгрузки.</p>
+    <p id="no-route" hidden>Для сравнения нужны корректные даты в обеих группах заказов.</p>
+    <div class="route-grid" id="route-grid">
+      <section class="panel">
+        <h2>Сколько дней занимает каждый этап</h2>
+        <p class="note" id="coverage"></p>
+        <div id="stages"></div>
+        <p id="transit-summary" class="review-compare"></p>
+        <p class="note" id="promise"></p>
+      </section>
+      <section class="panel scenario">
+        <h2>Если снизить долю опозданий</h2>
+        <p id="base" class="note"></p>
+        <label for="target">Целевая доля <output id="target-rate" for="target"></output></label>
+        <input type="range" id="target" min="0" step="0.01" value="12">
+        <div class="range-ends"><span>0 %</span><span id="current-rate"></span></div>
+        <div class="estimate" aria-live="polite">
+          <strong id="avoided"></strong>
+          <span>на столько меньше опозданий</span>
+          <p id="remaining"></p>
+        </div>
+        <p class="note">Сценарий при том же объёме заказов. Умножаем число доставок на целевую долю и округляем до целого. Реальный эффект нужно проверить в пилоте.</p>
+      </section>
+    </div>
+    <p class="route-end"><strong>Что проверить у перевозчика.</strong> Сопоставить сканы приёмки, сортировки и последней мили по складам и месяцам покупки. Отдельно проверить, как назначался обещанный срок. Сравнение групп по факту опоздания само по себе не устанавливает причину.</p>
   </section>
   <footer class="footer">
     <details>
@@ -322,6 +387,7 @@ function renderSeverity(sourceRows) {
   const gap = onTime == null || lateRate == null ? null : 100 * (lateRate - onTime);
   text("gap", gap == null ? "—" : (gap > 0 ? "+" : "") + decimal.format(gap) + " п. п.");
 
+  text("review-compare", "Оценки 1–2 при опоздании — " + pct(lateRate) + ", в срок — " + pct(onTime) + ".");
   $("bars").replaceChildren(...rows.map((row, index) => {
     const share = ratio(row.low, row.rated);
     const item = make("li");
@@ -563,7 +629,71 @@ canvas.addEventListener("keydown", event => {
   renderSelection();
 });
 new ResizeObserver(drawChart).observe($("chart-region"));
-refresh();
+function renderCase() {
+  const rows = data.route_stages;
+  const early = rows.find(row => !row.late);
+  const late = rows.find(row => row.late);
+  const ready = Boolean(early?.valid && late?.valid);
+  $("no-route").hidden = ready;
+  $("route-grid").hidden = !ready;
+  if (!ready) return;
+
+  const total = sum(rows, "delivered");
+  const precise = new Intl.NumberFormat("ru-RU", {maximumFractionDigits:2});
+  const fmt = value => precise.format(value);
+  text("coverage", "Среднее по заказам с корректными датами. В срок — " + count(early.valid)
+    + ", с опозданием — " + count(late.valid) + ". Исключено из сравнения — " + count(total - sum(rows, "valid")) + ".");
+  const fields = [["approval_days", "Покупка → подтверждение оплаты"],
+    ["handoff_days", "Подтверждение → передача перевозчику"],
+    ["transit_days", "Передача перевозчику → вручение"]];
+  const max = Math.max(1, ...fields.flatMap(([key]) => [early[key], late[key]]));
+  for (const [key, title] of fields) {
+    const stage = make("div", "stage");
+    stage.append(make("strong", null, title));
+    for (const group of [early, late]) {
+      const row = make("div", "stage-line");
+      const bar = make("i");
+      bar.style.width = (100 * group[key] / max) + "%";
+      row.append(make("span", null, group.late ? "Опоздали" : "В срок"), bar, make("b", null, fmt(group[key])));
+      stage.append(row);
+    }
+    $("stages").append(stage);
+  }
+  text("transit-summary", "Медиана времени в пути у опоздавших — " + fmt(late.transit_p50)
+    + " дня, у доставленных в срок — " + fmt(early.transit_p50) + ". Различие видно и без влияния крайних значений.");
+  text("promise", "От покупки до обещанной даты у опоздавших было в среднем "
+    + fmt(late.promised_calendar_days) + " календарного дня, у остальных — " + fmt(early.promised_calendar_days) + ".");
+  const current = 100 * late.delivered / total;
+  text("base", "Опоздали " + count(late.delivered) + " из " + count(total) + " заказов (" + fmt(current) + " %). Здесь учтены все доставки направления.");
+  const target = $("target");
+  target.max = current.toFixed(2);
+  target.value = Math.min(12, current).toFixed(2);
+  text("current-rate", fmt(current) + " %");
+  function estimate() {
+    const remaining = Math.round(total * target.valueAsNumber / 100);
+    text("target-rate", fmt(target.valueAsNumber) + " %");
+    text("avoided", count(late.delivered - remaining));
+    text("remaining", "Останется около " + count(remaining) + " из " + count(late.delivered) + " опозданий.");
+  }
+  target.addEventListener("input", estimate);
+  estimate();
+}
+
+function showPage() {
+  const route = location.hash === "#route";
+  $("overview-panel").hidden = route;
+  $("case-panel").hidden = !route;
+  $("state-control").hidden = route;
+  text("page-title", route ? "Доставка из Сан-Паулу в Рио-де-Жанейро" : "Доставка и оценки покупателей");
+  for (const link of document.querySelectorAll(".tabs a")) {
+    if (link.hash === (route ? "#route" : "#overview")) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (!route) refresh();
+}
+renderCase();
+window.addEventListener("hashchange", showPage);
+showPage();
 </script>
 </body>
 </html>

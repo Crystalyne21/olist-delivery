@@ -4,7 +4,7 @@ from pathlib import Path
 
 dashboard = Path(__file__).resolve().parent
 data = json.loads((dashboard / "dashboard-data.json").read_text(encoding="utf-8-sig"))
-required = {"summary", "severity", "severity_by_state", "monthly", "monthly_by_state", "segments"}
+required = {"summary", "severity", "severity_by_state", "monthly", "monthly_by_state", "segments", "route_stages"}
 if required - data.keys() or any(not data[key] for key in required):
     raise SystemExit("Dashboard data is missing a required aggregate.")
 

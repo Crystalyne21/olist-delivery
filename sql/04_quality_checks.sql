@@ -48,6 +48,17 @@ checks AS (
     SELECT 'valid_severity_denominators',
            (SELECT COUNT(*) FROM v_severity WHERE low > rated OR rated > delivered
             OR low_after_delivery > rated_after_delivery OR rated_after_delivery > rated), 0
+    UNION ALL
+    SELECT 'route_total', COUNT(*), (SELECT COALESCE(SUM(delivered), 0) FROM v_routes
+        WHERE seller_state = 'SP' AND customer_state = 'RJ' AND category = 'bed_bath_table')
+    FROM v_focus_orders
+    UNION ALL
+    SELECT 'route_timeline', COUNT(*), 0 FROM v_route_stages
+    WHERE delivered <> missing + out_of_order + valid
+    UNION ALL
+    SELECT 'route_duration', COUNT(*), 0 FROM v_focus_orders
+    WHERE timeline = 'valid' AND (LEAST(approval, handoff, transit) < 0
+        OR ABS(approval + handoff + transit - total_days) > 0.000001)
 )
 SELECT check_name, actual, expected,
        CASE

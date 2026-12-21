@@ -19,6 +19,36 @@
     "last_purchase_date": "2018-08-29",
     "category_orders": 94358
   },
+  "route_stages": [
+    {
+      "late": false,
+      "delivered": 975,
+      "missing": 0,
+      "out_of_order": 11,
+      "valid": 964,
+      "approval_days": 0.3,
+      "handoff_days": 2.47,
+      "transit_days": 10.66,
+      "total_days": 13.44,
+      "promised_calendar_days": 27.26,
+      "transit_p50": 9.42,
+      "transit_p90": 18.26
+    },
+    {
+      "late": true,
+      "delivered": 188,
+      "missing": 0,
+      "out_of_order": 0,
+      "valid": 188,
+      "approval_days": 0.38,
+      "handoff_days": 4.19,
+      "transit_days": 32.32,
+      "total_days": 36.89,
+      "promised_calendar_days": 23.64,
+      "transit_p50": 30.36,
+      "transit_p90": 49.82
+    }
+  ],
   "severity": [
     {
       "bucket": "on_time",

@@ -146,15 +146,15 @@ FROM v_segments
 WHERE delivered >= 100 AND late_rated >= 20;
 
 -- Штат продавца можно назначить заказу, если он известен и совпадает у всех позиций.
-CREATE VIEW v_routes AS
-WITH seller_origin AS (
+CREATE VIEW v_seller_origin AS
     SELECT item.order_id, MIN(seller.seller_state) AS seller_state
     FROM raw_items AS item
     LEFT JOIN raw_sellers AS seller USING (seller_id)
     GROUP BY item.order_id
     HAVING COUNT(seller.seller_state) = COUNT(*)
-       AND COUNT(DISTINCT seller.seller_state) = 1
-)
+       AND COUNT(DISTINCT seller.seller_state) = 1;
+
+CREATE VIEW v_routes AS
 SELECT
     seller_origin.seller_state,
     flags.state AS customer_state,
@@ -163,7 +163,7 @@ SELECT
     SUM(is_late) AS late,
     SUM(is_late * is_rated) AS late_rated,
     SUM(is_late * is_low) AS late_low
-FROM seller_origin
+FROM v_seller_origin AS seller_origin
 JOIN v_order_flags AS flags USING (order_id)
 WHERE flags.category_code IS NOT NULL
 GROUP BY seller_origin.seller_state, flags.state, flags.category;

@@ -3,6 +3,9 @@ SET search_path TO olist_delivery, pg_catalog;
 
 -- При повторной загрузке заменяем таблицы и представления этой сборки.
 DROP VIEW IF EXISTS
+    olist_delivery.v_route_stages,
+    olist_delivery.v_focus_orders,
+    olist_delivery.v_seller_origin,
     olist_delivery.v_checks,
     olist_delivery.v_coverage,
     olist_delivery.v_top_segment_routes,
@@ -36,6 +39,8 @@ CREATE TABLE raw_orders (
     customer_id TEXT NOT NULL,
     order_status TEXT NOT NULL,
     purchase_ts TIMESTAMP WITHOUT TIME ZONE,
+    approved_ts TIMESTAMP WITHOUT TIME ZONE,
+    carrier_ts TIMESTAMP WITHOUT TIME ZONE,
     delivered_ts TIMESTAMP WITHOUT TIME ZONE,
     promised_ts TIMESTAMP WITHOUT TIME ZONE
 );

@@ -16,6 +16,7 @@ SOURCES = {
     "raw_orders": (
         "olist_orders_dataset.csv",
         ("order_id", "customer_id", "order_status", "order_purchase_timestamp",
+         "order_approved_at", "order_delivered_carrier_date",
          "order_delivered_customer_date", "order_estimated_delivery_date"),
     ),
     "raw_customers": (
@@ -42,6 +43,7 @@ SOURCES = {
 
 EXPORTS = {
     "summary": "SELECT * FROM v_summary",
+    "route_stages": "SELECT * FROM v_route_stages ORDER BY late",
     "severity": "SELECT * FROM v_severity ORDER BY bucket_order",
     "monthly": "SELECT * FROM v_monthly ORDER BY month",
     "priority_queue": "SELECT * FROM v_priority_queue ORDER BY segment_type, priority",
@@ -55,6 +57,7 @@ EXPORTS = {
 
 DASHBOARD_QUERIES = {
     "summary": EXPORTS["summary"],
+    "route_stages": EXPORTS["route_stages"],
     "severity": EXPORTS["severity"],
     "monthly": EXPORTS["monthly"],
     "severity_by_state": "SELECT * FROM v_severity_by_state ORDER BY state, bucket_order",
@@ -90,7 +93,7 @@ def run_sql(psql, connection_options, stage):
     for table in SOURCES:
         program.append(rf"\copy {table} FROM '{table}.csv' WITH (FORMAT csv, ENCODING 'UTF8')")
     program.append("ANALYZE " + ", ".join(SOURCES) + ";")
-    for filename in ("02_order_mart.sql", "03_analysis.sql", "04_quality_checks.sql"):
+    for filename in ("02_order_mart.sql", "03_analysis.sql", "06_route_stages.sql", "04_quality_checks.sql"):
         program.append((sql_files / filename).read_text(encoding="utf-8"))
 
     for name, query in (EXPORTS | DASHBOARD_QUERIES).items():
