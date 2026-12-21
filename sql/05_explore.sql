@@ -152,5 +152,19 @@ SELECT *
 FROM v_top_segment_routes
 ORDER BY late_low DESC, delivered DESC, seller_state;
 
+-- Этапы доставки домашнего текстиля SP → RJ и сценарии при том же объёме.
+SELECT * FROM v_route_stages ORDER BY late;
+
+WITH baseline AS (
+    SELECT COUNT(*) AS delivered, COUNT(*) FILTER (WHERE late) AS actual_late
+    FROM v_focus_orders
+)
+SELECT target_pct, delivered, actual_late,
+       ROUND(delivered * target_pct / 100.0) AS scenario_late,
+       actual_late - ROUND(delivered * target_pct / 100.0) AS avoided
+FROM baseline CROSS JOIN (VALUES (14), (12), (10)) AS targets(target_pct)
+WHERE delivered > 0
+ORDER BY target_pct DESC;
+
 SELECT * FROM v_checks ORDER BY check_name;
 SELECT * FROM v_coverage ORDER BY metric;
