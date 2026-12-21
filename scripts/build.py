@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
@@ -161,6 +162,7 @@ def build(source_dir, psql, connection_options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dashboard", action="store_true", help="Also rebuild the GitHub Pages dashboard")
     parser.add_argument("--data-dir", required=True, type=Path, help="Directory with the Olist CSV files")
     parser.add_argument("--dbname", required=True, help="Existing PostgreSQL database")
     parser.add_argument("--host", help="PostgreSQL host (default: libpq settings)")
@@ -179,6 +181,9 @@ def main():
             flag = "username" if option == "user" else option
             connection_options.append(f"--{flag}={value}")
     build(args.data_dir, str(Path(psql).resolve()), connection_options)
+    if args.dashboard:
+        subprocess.run([sys.executable, PROJECT / "dashboard" / "build_dashboard.py"], check=True)
+        print(f"Dashboard: {PROJECT / 'docs' / 'dashboard' / 'index.html'}")
 
 
 if __name__ == "__main__":
