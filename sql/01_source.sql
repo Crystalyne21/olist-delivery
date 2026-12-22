@@ -3,6 +3,7 @@ SET search_path TO olist_delivery, pg_catalog;
 
 -- При повторной загрузке заменяем таблицы и представления этой сборки.
 DROP VIEW IF EXISTS
+    olist_delivery.v_route_monthly,
     olist_delivery.v_route_stages,
     olist_delivery.v_focus_orders,
     olist_delivery.v_seller_origin,

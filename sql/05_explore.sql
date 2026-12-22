@@ -152,6 +152,24 @@ SELECT *
 FROM v_top_segment_routes
 ORDER BY late_low DESC, delivered DESC, seller_state;
 
+-- Сравнение текстиля с остальными категориями на том же направлении.
+-- Для каждого квартала делим суммарное число опозданий на все доставки группы.
+-- В 2016 году мало наблюдений, а III квартал 2018-го неполный.
+SELECT
+    DATE_TRUNC('quarter', (month || '-01')::date)::date AS quarter_start,
+    product_group,
+    SUM(delivered) AS delivered,
+    SUM(late) AS late,
+    SUM(late_low) AS late_low,
+    ROUND(100.0 * SUM(late) / SUM(delivered), 2) AS late_pct,
+    SUM(pending_3d) AS orders_to_check,
+    SUM(late_pending_3d) AS late_among_checked,
+    ROUND(100.0 * SUM(late_pending_3d) / NULLIF(SUM(pending_3d), 0), 2) AS late_among_checked_pct
+FROM v_route_monthly
+WHERE month BETWEEN '2017-01' AND '2018-06'
+GROUP BY quarter_start, product_group
+ORDER BY quarter_start, product_group;
+
 -- Этапы доставки домашнего текстиля SP → RJ и сценарии при том же объёме.
 SELECT * FROM v_route_stages ORDER BY late;
 

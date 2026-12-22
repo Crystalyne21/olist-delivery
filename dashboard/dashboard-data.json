@@ -49,6 +49,386 @@
       "transit_p90": 49.82
     }
   ],
+  "route_monthly": [
+    {
+      "month": "2016-10",
+      "product_group": "other",
+      "delivered": 15,
+      "late": 0,
+      "late_low": 0,
+      "pending_3d": 0,
+      "late_pending_3d": 0
+    },
+    {
+      "month": "2016-10",
+      "product_group": "textile",
+      "delivered": 1,
+      "late": 0,
+      "late_low": 0,
+      "pending_3d": 0,
+      "late_pending_3d": 0
+    },
+    {
+      "month": "2017-01",
+      "product_group": "other",
+      "delivered": 49,
+      "late": 2,
+      "late_low": 1,
+      "pending_3d": 3,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2017-01",
+      "product_group": "textile",
+      "delivered": 7,
+      "late": 0,
+      "late_low": 0,
+      "pending_3d": 0,
+      "late_pending_3d": 0
+    },
+    {
+      "month": "2017-02",
+      "product_group": "other",
+      "delivered": 117,
+      "late": 4,
+      "late_low": 2,
+      "pending_3d": 6,
+      "late_pending_3d": 4
+    },
+    {
+      "month": "2017-02",
+      "product_group": "textile",
+      "delivered": 16,
+      "late": 1,
+      "late_low": 0,
+      "pending_3d": 1,
+      "late_pending_3d": 1
+    },
+    {
+      "month": "2017-03",
+      "product_group": "other",
+      "delivered": 191,
+      "late": 10,
+      "late_low": 7,
+      "pending_3d": 14,
+      "late_pending_3d": 10
+    },
+    {
+      "month": "2017-03",
+      "product_group": "textile",
+      "delivered": 33,
+      "late": 1,
+      "late_low": 1,
+      "pending_3d": 3,
+      "late_pending_3d": 1
+    },
+    {
+      "month": "2017-04",
+      "product_group": "other",
+      "delivered": 182,
+      "late": 12,
+      "late_low": 10,
+      "pending_3d": 30,
+      "late_pending_3d": 12
+    },
+    {
+      "month": "2017-04",
+      "product_group": "textile",
+      "delivered": 28,
+      "late": 1,
+      "late_low": 0,
+      "pending_3d": 3,
+      "late_pending_3d": 1
+    },
+    {
+      "month": "2017-05",
+      "product_group": "other",
+      "delivered": 251,
+      "late": 7,
+      "late_low": 3,
+      "pending_3d": 12,
+      "late_pending_3d": 7
+    },
+    {
+      "month": "2017-05",
+      "product_group": "textile",
+      "delivered": 29,
+      "late": 2,
+      "late_low": 1,
+      "pending_3d": 4,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2017-06",
+      "product_group": "other",
+      "delivered": 234,
+      "late": 7,
+      "late_low": 3,
+      "pending_3d": 12,
+      "late_pending_3d": 7
+    },
+    {
+      "month": "2017-06",
+      "product_group": "textile",
+      "delivered": 38,
+      "late": 2,
+      "late_low": 1,
+      "pending_3d": 4,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2017-07",
+      "product_group": "other",
+      "delivered": 304,
+      "late": 5,
+      "late_low": 3,
+      "pending_3d": 12,
+      "late_pending_3d": 5
+    },
+    {
+      "month": "2017-07",
+      "product_group": "textile",
+      "delivered": 64,
+      "late": 2,
+      "late_low": 2,
+      "pending_3d": 5,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2017-08",
+      "product_group": "other",
+      "delivered": 306,
+      "late": 8,
+      "late_low": 4,
+      "pending_3d": 20,
+      "late_pending_3d": 8
+    },
+    {
+      "month": "2017-08",
+      "product_group": "textile",
+      "delivered": 60,
+      "late": 1,
+      "late_low": 1,
+      "pending_3d": 6,
+      "late_pending_3d": 1
+    },
+    {
+      "month": "2017-09",
+      "product_group": "other",
+      "delivered": 331,
+      "late": 23,
+      "late_low": 12,
+      "pending_3d": 54,
+      "late_pending_3d": 23
+    },
+    {
+      "month": "2017-09",
+      "product_group": "textile",
+      "delivered": 61,
+      "late": 3,
+      "late_low": 2,
+      "pending_3d": 9,
+      "late_pending_3d": 3
+    },
+    {
+      "month": "2017-10",
+      "product_group": "other",
+      "delivered": 356,
+      "late": 27,
+      "late_low": 14,
+      "pending_3d": 47,
+      "late_pending_3d": 27
+    },
+    {
+      "month": "2017-10",
+      "product_group": "textile",
+      "delivered": 74,
+      "late": 8,
+      "late_low": 3,
+      "pending_3d": 18,
+      "late_pending_3d": 8
+    },
+    {
+      "month": "2017-11",
+      "product_group": "other",
+      "delivered": 557,
+      "late": 179,
+      "late_low": 122,
+      "pending_3d": 243,
+      "late_pending_3d": 179
+    },
+    {
+      "month": "2017-11",
+      "product_group": "textile",
+      "delivered": 135,
+      "late": 44,
+      "late_low": 33,
+      "pending_3d": 60,
+      "late_pending_3d": 44
+    },
+    {
+      "month": "2017-12",
+      "product_group": "other",
+      "delivered": 396,
+      "late": 120,
+      "late_low": 94,
+      "pending_3d": 148,
+      "late_pending_3d": 120
+    },
+    {
+      "month": "2017-12",
+      "product_group": "textile",
+      "delivered": 69,
+      "late": 20,
+      "late_low": 17,
+      "pending_3d": 25,
+      "late_pending_3d": 20
+    },
+    {
+      "month": "2018-01",
+      "product_group": "other",
+      "delivered": 471,
+      "late": 60,
+      "late_low": 47,
+      "pending_3d": 93,
+      "late_pending_3d": 60
+    },
+    {
+      "month": "2018-01",
+      "product_group": "textile",
+      "delivered": 87,
+      "late": 13,
+      "late_low": 8,
+      "pending_3d": 20,
+      "late_pending_3d": 13
+    },
+    {
+      "month": "2018-02",
+      "product_group": "other",
+      "delivered": 487,
+      "late": 187,
+      "late_low": 151,
+      "pending_3d": 243,
+      "late_pending_3d": 187
+    },
+    {
+      "month": "2018-02",
+      "product_group": "textile",
+      "delivered": 69,
+      "late": 33,
+      "late_low": 25,
+      "pending_3d": 36,
+      "late_pending_3d": 33
+    },
+    {
+      "month": "2018-03",
+      "product_group": "other",
+      "delivered": 492,
+      "late": 204,
+      "late_low": 164,
+      "pending_3d": 246,
+      "late_pending_3d": 204
+    },
+    {
+      "month": "2018-03",
+      "product_group": "textile",
+      "delivered": 86,
+      "late": 40,
+      "late_low": 28,
+      "pending_3d": 51,
+      "late_pending_3d": 40
+    },
+    {
+      "month": "2018-04",
+      "product_group": "other",
+      "delivered": 478,
+      "late": 27,
+      "late_low": 19,
+      "pending_3d": 43,
+      "late_pending_3d": 27
+    },
+    {
+      "month": "2018-04",
+      "product_group": "textile",
+      "delivered": 66,
+      "late": 5,
+      "late_low": 4,
+      "pending_3d": 7,
+      "late_pending_3d": 5
+    },
+    {
+      "month": "2018-05",
+      "product_group": "other",
+      "delivered": 484,
+      "late": 42,
+      "late_low": 23,
+      "pending_3d": 58,
+      "late_pending_3d": 42
+    },
+    {
+      "month": "2018-05",
+      "product_group": "textile",
+      "delivered": 58,
+      "late": 2,
+      "late_low": 2,
+      "pending_3d": 5,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2018-06",
+      "product_group": "other",
+      "delivered": 390,
+      "late": 4,
+      "late_low": 3,
+      "pending_3d": 8,
+      "late_pending_3d": 4
+    },
+    {
+      "month": "2018-06",
+      "product_group": "textile",
+      "delivered": 56,
+      "late": 2,
+      "late_low": 1,
+      "pending_3d": 3,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2018-07",
+      "product_group": "other",
+      "delivered": 334,
+      "late": 7,
+      "late_low": 3,
+      "pending_3d": 18,
+      "late_pending_3d": 7
+    },
+    {
+      "month": "2018-07",
+      "product_group": "textile",
+      "delivered": 67,
+      "late": 2,
+      "late_low": 0,
+      "pending_3d": 3,
+      "late_pending_3d": 2
+    },
+    {
+      "month": "2018-08",
+      "product_group": "other",
+      "delivered": 366,
+      "late": 12,
+      "late_low": 10,
+      "pending_3d": 29,
+      "late_pending_3d": 12
+    },
+    {
+      "month": "2018-08",
+      "product_group": "textile",
+      "delivered": 59,
+      "late": 6,
+      "late_low": 4,
+      "pending_3d": 23,
+      "late_pending_3d": 6
+    }
+  ],
   "severity": [
     {
       "bucket": "on_time",
