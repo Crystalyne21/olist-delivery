@@ -52,6 +52,17 @@ checks AS (
     SELECT 'route_total', COUNT(*), (SELECT COALESCE(SUM(delivered), 0) FROM v_routes
         WHERE seller_state = 'SP' AND customer_state = 'RJ' AND category = 'bed_bath_table')
     FROM v_focus_orders
+    -- Месяцы и группы товаров должны давать те же итоги, что и срез по категориям.
+    UNION ALL
+    SELECT 'route_monthly_delivered', (SELECT SUM(delivered) FROM v_route_monthly),
+           (SELECT SUM(delivered) FROM v_routes WHERE seller_state = 'SP' AND customer_state = 'RJ')
+    UNION ALL
+    SELECT 'route_monthly_late', (SELECT SUM(late) FROM v_route_monthly),
+           (SELECT SUM(late) FROM v_routes WHERE seller_state = 'SP' AND customer_state = 'RJ')
+    UNION ALL
+    SELECT 'route_checklist_counts', COUNT(*), 0 FROM v_route_monthly
+    WHERE pending_3d > delivered OR late_pending_3d > pending_3d OR late_pending_3d > late
+       OR late - late_pending_3d > delivered - pending_3d
     UNION ALL
     SELECT 'route_timeline', COUNT(*), 0 FROM v_route_stages
     WHERE delivered <> missing + out_of_order + valid
