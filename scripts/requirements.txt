@@ -1,0 +1,3 @@
+# Только для compare_quarters.py
+pandas>=2.0
+matplotlib>=3.7
